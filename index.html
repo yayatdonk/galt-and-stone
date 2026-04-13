@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Galt and Stone Limited | Premium Stone & Construction Solutions</title>
+    <!-- Tailwind CSS + Font Awesome + Google Fonts (Inter & Playfair Display) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom overrides -->
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-serif-display {
+            font-family: 'Playfair Display', serif;
+        }
+        .stone-bg-pattern {
+            background-image: radial-gradient(circle at 10% 20%, rgba(100, 116, 139, 0.05) 0%, rgba(0,0,0,0) 70%);
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.15);
+        }
+        .btn-outline-gold {
+            transition: all 0.2s ease;
+        }
+        .btn-outline-gold:hover {
+            background-color: #B68B40;
+            border-color: #B68B40;
+            color: white;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #B68B40 100%);
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #B68B40;
+            margin-top: 12px;
+            margin-bottom: 8px;
+        }
+        .testimonial-card {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(2px);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- ======================== NAVBAR ======================== -->
+    <nav class="bg-white/95 backdrop-blur-sm shadow-md sticky top-0 z-50 border-b border-gray-200">
+        <div class="container mx-auto px-6 md:px-10 py-4 flex flex-wrap items-center justify-between gap-4">
+            <!-- Logo & Brand -->
+            <div class="flex items-center gap-3">
+                <div class="gold-gradient w-10 h-10 rounded-md flex items-center justify-center shadow-md">
+                    <i class="fas fa-mountain text-white text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-serif-display font-bold text-2xl tracking-tight text-gray-800">GALT <span class="text-amber-700">&</span> STONE</span>
+                    <p class="text-[10px] uppercase tracking-wider text-gray-500 -mt-1">Limited · Est. 1998</p>
+                </div>
+            </div>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 font-medium text-gray-700">
+                <a href="#home" class="hover:text-amber-700 transition">Home</a>
+                <a href="#about" class="hover:text-amber-700 transition">About</a>
+                <a href="#services" class="hover:text-amber-700 transition">Services</a>
+                <a href="#portfolio" class="hover:text-amber-700 transition">Portfolio</a>
+                <a href="#contact" class="bg-amber-800 text-white px-5 py-2 rounded-full hover:bg-amber-900 transition shadow-sm">Inquiry</a>
+            </div>
+            <!-- Mobile Menu Button (simple) -->
+            <div class="md:hidden">
+                <button id="menuBtn" class="text-gray-700 focus:outline-none text-2xl"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <!-- Mobile dropdown (simple) -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200 py-4 px-6 flex flex-col gap-3 font-medium">
+            <a href="#home" class="hover:text-amber-700 py-1">Home</a>
+            <a href="#about" class="hover:text-amber-700 py-1">About</a>
+            <a href="#services" class="hover:text-amber-700 py-1">Services</a>
+            <a href="#portfolio" class="hover:text-amber-700 py-1">Portfolio</a>
+            <a href="#contact" class="bg-amber-800 text-white text-center py-2 rounded-full">Inquiry</a>
+        </div>
+    </nav>
+
+    <!-- ======================== HERO SECTION ======================== -->
+    <section id="home" class="relative overflow-hidden stone-bg-pattern bg-gradient-to-br from-stone-50 to-gray-100">
+        <div class="container mx-auto px-6 md:px-10 py-20 md:py-32">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
+                        <i class="fas fa-gem text-amber-600 text-xs"></i> Excellence in Natural Stone
+                    </div>
+                    <h1 class="font-serif-display text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-gray-900">
+                        Carved by <span class="text-amber-800">Nature</span>, <br> Crafted by <span class="text-amber-800">Legacy</span>
+                    </h1>
+                    <p class="text-gray-600 text-lg mt-6 max-w-lg mx-auto md:mx-0">
+                        Galt and Stone Limited — premium supplier of natural stone, architectural cladding, and bespoke construction solutions for landmark projects worldwide.
+                    </p>
+                    <div class="flex flex-wrap gap-4 mt-8 justify-center md:justify-start">
+                        <a href="#contact" class="bg-amber-800 hover:bg-amber-900 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition flex items-center gap-2">
+                            <i class="fas fa-hard-hat"></i> Request a Quote
+                        </a>
+                        <a href="#portfolio" class="border-2 border-gray-400 hover:border-amber-700 text-gray-700 hover:text-amber-700 font-semibold py-3 px-7 rounded-full transition bg-white">
+                            View Portfolio
+                        </a>
+                    </div>
+                    <div class="flex gap-8 justify-center md:justify-start mt-10 text-sm font-medium">
+                        <div><span class="block text-2xl font-bold text-amber-800">25+</span> Years of Excellence</div>
+                        <div><span class="block text-2xl font-bold text-amber-800">120+</span> Global Projects</div>
+                        <div><span class="block text-2xl font-bold text-amber-800">35</span> Expert Team</div>
+                    </div>
+                </div>
+                <div class="relative flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <div class="rounded-2xl overflow-hidden shadow-2xl">
+                            <img src="https://placehold.co/700x600/4A3728/white?text=Marble+%26+Stone+Craft" alt="Premium Stone" class="w-full h-auto object-cover">
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 bg-white rounded-xl shadow-xl p-3 flex items-center gap-3">
+                            <i class="fas fa-trophy text-amber-600 text-2xl"></i>
+                            <span class="font-bold">ISO 9001 Certified</span>
+                        </div>
+                        <div class="absolute -top-4 -right-4 bg-white rounded-full p-3 shadow-lg">
+                            <i class="fas fa-leaf text-amber-700 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== ABOUT SECTION ======================== -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6 md:px-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <span class="text-amber-700 font-bold tracking-wider text-sm uppercase">Our heritage</span>
+                    <h2 class="font-serif-display text-4xl md:text-5xl font-bold mt-2 mb-5 text-gray-800">Where Tradition Meets Innovation</h2>
+                    <div class="section-title"></div>
+                    <p class="text-gray-600 mt-4 leading-relaxed">
+                        Founded in 1998, Galt and Stone Limited has become a hallmark of integrity and craftsmanship in the natural stone and construction industry. Sourcing the finest marbles, granites, limestones, and sandstones from quarries across Europe, Asia, and the Americas, we deliver materials that define architectural elegance.
+                    </p>
+                    <p class="text-gray-600 mt-4 leading-relaxed">
+                        Our integrated approach combines quarry partnerships, precision cutting, and expert installation — serving luxury residences, commercial landmarks, and public infrastructure. Every block tells a story of durability, sustainability, and timeless beauty.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="flex items-center gap-3"><i class="fas fa-check-circle text-amber-700 text-xl"></i><span>Ethically Sourced Stone</span></div>
+                        <div class="flex items-center gap-3"><i class="fas fa-check-circle text-amber-700 text-xl"></i><span>CNC & Hand-Finishing</span></div>
+                        <div class="flex items-center gap-3"><i class="fas fa-check-circle text-amber-700 text-xl"></i><span>Global Logistics</span></div>
+                        <div class="flex items-center gap-3"><i class="fas fa-check-circle text-amber-700 text-xl"></i><span>LEED-Compliant</span></div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 grid grid-cols-2 gap-3">
+                    <img src="https://placehold.co/400x500/5C4033/white?text=Quarry+Selection" alt="Quarry" class="rounded-xl shadow-md h-64 object-cover w-full">
+                    <img src="https://placehold.co/400x500/A67B5B/white?text=Stone+Workshop" alt="Workshop" class="rounded-xl shadow-md mt-8 h-64 object-cover w-full">
+                    <img src="https://placehold.co/400x400/8B5A2B/white?text=Installation" alt="Installation" class="rounded-xl shadow-md col-span-2 h-48 object-cover w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== SERVICES ======================== -->
+    <section id="services" class="py-20 bg-stone-50">
+        <div class="container mx-auto px-6 md:px-10">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-700 font-semibold text-sm uppercase">What we deliver</span>
+                <h2 class="font-serif-display text-4xl font-bold mt-2">Comprehensive Stone Solutions</h2>
+                <div class="w-20 h-1 bg-amber-600 mx-auto mt-3"></div>
+                <p class="text-gray-600 mt-4">End-to-end services from material sourcing to finishing and installation.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+                <div class="bg-white p-6 rounded-2xl shadow-sm card-hover text-center">
+                    <div class="gold-gradient w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-md"><i class="fas fa-hard-hat text-white text-2xl"></i></div>
+                    <h3 class="text-xl font-bold">Quarry Supply</h3>
+                    <p class="text-gray-500 text-sm mt-2">Direct sourcing of premium marble, granite, travertine & more from global quarries.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm card-hover text-center">
+                    <div class="gold-gradient w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-md"><i class="fas fa-cube text-white text-2xl"></i></div>
+                    <h3 class="text-xl font-bold">CNC Cutting & Carving</h3>
+                    <p class="text-gray-500 text-sm mt-2">Precision waterjet & 5-axis CNC for intricate designs, cladding, and custom shapes.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm card-hover text-center">
+                    <div class="gold-gradient w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-md"><i class="fas fa-drafting-compass text-white text-2xl"></i></div>
+                    <h3 class="text-xl font-bold">Architectural Cladding</h3>
+                    <p class="text-gray-500 text-sm mt-2">Ventilated façades, flooring, and interior stone cladding with engineering support.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm card-hover text-center">
+                    <div class="gold-gradient w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-md"><i class="fas fa-tools text-white text-2xl"></i></div>
+                    <h3 class="text-xl font-bold">Installation & Restoration</h3>
+                    <p class="text-gray-500 text-sm mt-2">Expert on-site installation, sealing, polishing, and heritage restoration services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== PORTFOLIO (GALLERY) ======================== -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="container mx-auto px-6 md:px-10">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-700 font-semibold text-sm uppercase">Our Masterpieces</span>
+                <h2 class="font-serif-display text-4xl font-bold mt-2">Featured Projects</h2>
+                <div class="w-20 h-1 bg-amber-600 mx-auto mt-3"></div>
+                <p class="text-gray-600 mt-4">From luxury villas to corporate headquarters — stone that speaks volumes.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="group relative overflow-hidden rounded-xl shadow-md h-72">
+                    <img src="https://placehold.co/600x500/7A5C43/white?text=Marble+Lobby" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <div class="text-white"><h4 class="font-bold text-lg">The Ritz-Carlton Lobby</h4><p class="text-sm">Crema Marfil Marble</p></div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl shadow-md h-72">
+                    <img src="https://placehold.co/600x500/9B6E4A/white?text=Limestone+Facade" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <div class="text-white"><h4 class="font-bold text-lg">Central Bank Tower</h4><p class="text-sm">Portuguese Limestone</p></div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl shadow-md h-72">
+                    <img src="https://placehold.co/600x500/A57C5C/white?text=Granite+Kitchen" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <div class="text-white"><h4 class="font-bold text-lg">Private Residence, Monaco</h4><p class="text-sm">Black Galaxy Granite</p></div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl shadow-md h-72">
+                    <img src="https://placehold.co/600x500/C49A6C/white?text=Travertine+Pool" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <div class="text-white"><h4 class="font-bold text-lg">Beverly Hills Estate</h4><p class="text-sm">Silver Travertine</p></div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl shadow-md h-72">
+                    <img src="https://placehold.co/600x500/7D6142/white?text=Onyx+Bar" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <div class="text-white"><h4 class="font-bold text-lg">W Hotel, Doha</h4><p class="text-sm">Rainforest Onyx</p></div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl shadow-md h-72">
+                    <img src="https://placehold.co/600x500/B28B5E/white?text=Stone+Staircase" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <div class="text-white"><h4 class="font-bold text-lg">Royal Opera House</h4><p class="text-sm">White Carrara Marble</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-10">
+                <a href="#" class="inline-flex items-center gap-2 text-amber-800 font-semibold border-b-2 border-amber-600 hover:text-amber-900">View full portfolio <i class="fas fa-arrow-right text-sm"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== TESTIMONIALS ======================== -->
+    <section class="py-20 bg-stone-50">
+        <div class="container mx-auto px-6 md:px-10">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <i class="fas fa-quote-left text-4xl text-amber-600/40"></i>
+                <h2 class="font-serif-display text-3xl md:text-4xl font-bold mt-2">What Our Clients Say</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-md testimonial-card">
+                    <div class="flex items-center gap-2 text-amber-500 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-gray-600 italic">"Galt and Stone delivered exceptional marble for our flagship hotel lobby. Their attention to detail, logistics, and finishing is world-class."</p>
+                    <div class="mt-4 flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-amber-200 flex items-center justify-center"><i class="fas fa-user text-amber-700"></i></div><div><strong>Elena Rossi</strong><p class="text-xs text-gray-400">Design Director, Rossini Group</p></div></div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md testimonial-card">
+                    <div class="flex items-center gap-2 text-amber-500 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-gray-600 italic">"We sourced over 10,000 sqm of limestone for a government project. The team's technical support and quality control were impeccable."</p>
+                    <div class="mt-4 flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-amber-200 flex items-center justify-center"><i class="fas fa-user-tie text-amber-700"></i></div><div><strong>James K. Mwangi</strong><p class="text-xs text-gray-400">Project Manager, Sterling Construction</p></div></div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md testimonial-card">
+                    <div class="flex items-center gap-2 text-amber-500 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-gray-600 italic">"From selection to installation, Galt and Stone provided unmatched craftsmanship. Our villa's travertine flooring is stunning."</p>
+                    <div class="mt-4 flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-amber-200 flex items-center justify-center"><i class="fas fa-user-astronaut text-amber-700"></i></div><div><strong>Sophia Laurent</strong><p class="text-xs text-gray-400">Private Client, Monaco</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== CONTACT / INQUIRY ======================== -->
+    <section id="contact" class="py-20 bg-gray-900 text-white relative">
+        <div class="absolute inset-0 opacity-10 bg-center bg-cover" style="background-image: url('https://placehold.co/1920x1080/2D2D2D/white?text=Marble+Texture');"></div>
+        <div class="container mx-auto px-6 md:px-10 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div>
+                    <span class="text-amber-400 font-semibold text-sm uppercase">Get in touch</span>
+                    <h2 class="font-serif-display text-4xl md:text-5xl font-bold mt-2">Request a Consultation</h2>
+                    <p class="text-gray-300 mt-4 text-lg">Let’s discuss your project. Our stone experts are ready to provide samples, quotes, and technical guidance.</p>
+                    <div class="mt-8 space-y-5">
+                        <div class="flex items-center gap-4"><i class="fas fa-map-marker-alt text-amber-400 text-xl w-6"></i><span> 7th Floor, Portland House, London, UK, W1B 1AD</span></div>
+                        <div class="flex items-center gap-4"><i class="fas fa-phone-alt text-amber-400 text-xl w-6"></i><span> +44 (0)20 7946 0138</span></div>
+                        <div class="flex items-center gap-4"><i class="fas fa-envelope text-amber-400 text-xl w-6"></i><span> inquiries@galtandstone.com</span></div>
+                        <div class="flex items-center gap-4"><i class="fas fa-globe text-amber-400 text-xl w-6"></i><span> www.galtandstone.com</span></div>
+                    </div>
+                    <div class="flex gap-4 mt-8">
+                        <a href="#" class="bg-white/10 hover:bg-amber-700 p-3 rounded-full transition w-10 h-10 flex items-center justify-center"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="bg-white/10 hover:bg-amber-700 p-3 rounded-full transition w-10 h-10 flex items-center justify-center"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="bg-white/10 hover:bg-amber-700 p-3 rounded-full transition w-10 h-10 flex items-center justify-center"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-xl border border-white/20">
+                    <h3 class="text-2xl font-bold text-white mb-2">Send an Inquiry</h3>
+                    <p class="text-gray-200 text-sm mb-5">Our team will respond within 24 hours.</p>
+                    <form id="contactForm" action="#">
+                        <div class="grid gap-4">
+                            <div><input type="text" id="fullName" placeholder="Full Name*" class="w-full p-3 rounded-xl bg-white/90 text-gray-800 border-none focus:ring-2 focus:ring-amber-400"></div>
+                            <div><input type="email" id="emailContact" placeholder="Email Address*" class="w-full p-3 rounded-xl bg-white/90 text-gray-800"></div>
+                            <div><input type="tel" id="phoneContact" placeholder="Phone Number" class="w-full p-3 rounded-xl bg-white/90 text-gray-800"></div>
+                            <div><select id="inquiryType" class="w-full p-3 rounded-xl bg-white/90 text-gray-800"><option>Select service</option><option>Quarry Supply</option><option>Custom Cutting</option><option>Cladding & Flooring</option><option>Installation</option><option>General Inquiry</option></select></div>
+                            <div><textarea rows="3" id="message" placeholder="Project details or message*" class="w-full p-3 rounded-xl bg-white/90 text-gray-800"></textarea></div>
+                            <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 rounded-xl transition shadow-md w-full">Submit Request <i class="fas fa-arrow-right ml-1"></i></button>
+                            <p id="formFeedback" class="text-sm text-amber-200 text-center hidden"></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== FOOTER ======================== -->
+    <footer class="bg-gray-950 text-gray-400 py-10 border-t border-gray-800">
+        <div class="container mx-auto px-6 md:px-10">
+            <div class="flex flex-col md:flex-row justify-between gap-6 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="gold-gradient w-8 h-8 rounded-md flex items-center justify-center"><i class="fas fa-mountain text-white text-sm"></i></div>
+                    <span class="font-serif-display font-bold text-xl text-white">GALT & STONE</span>
+                    <span class="text-xs text-gray-500">LIMITED</span>
+                </div>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="hover:text-amber-400">Privacy Policy</a>
+                    <a href="#" class="hover:text-amber-400">Terms & Conditions</a>
+                    <a href="#" class="hover:text-amber-400">Sustainability</a>
+                </div>
+                <div class="text-xs">© 2025 Galt and Stone Limited. All rights reserved. Crafted with integrity.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Simple JavaScript for mobile menu & form -->
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if(menuBtn) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+        // Contact form handling
+        const contactForm = document.getElementById('contactForm');
+        const feedback = document.getElementById('formFeedback');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('emailContact').value.trim();
+            if(!name || !email) {
+                feedback.classList.remove('hidden');
+                feedback.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please fill in required fields (Name & Email).';
+                feedback.classList.add('block', 'text-amber-200');
+                setTimeout(() => { feedback.classList.add('hidden'); }, 3000);
+                return;
+            }
+            feedback.classList.remove('hidden');
+            feedback.innerHTML = '<i class="fas fa-check-circle"></i> Thank you! Our stone consultants will reach out shortly.';
+            feedback.classList.add('block', 'text-green-200');
+            contactForm.reset();
+            setTimeout(() => { feedback.classList.add('hidden'); }, 5000);
+        });
+    </script>
+</body>
+</html>
